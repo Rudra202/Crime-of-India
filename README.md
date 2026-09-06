@@ -89,8 +89,7 @@ src/
 │   ├── CrimeBot.tsx         # Floating Gemini AI chatbot
 │   ├── DataExport.tsx       # CSV download button
 │   ├── MobileNav.tsx         # Mobile floating navigation
-│   ├── Footer.tsx           # Footer with GitHub link
-│   ├── GitHubCTA.tsx        # Contribute on GitHub section
+│   ├── Footer.tsx           # Footer
 │   ├── SectionWrapper.tsx   # Scroll animation wrapper
 │   ├── ThemeToggle.tsx      # Dark/light toggle
 │   ├── AnimatedCounter.tsx  # Number counter animation

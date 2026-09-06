@@ -4,7 +4,6 @@ import "./globals.css";
 import { Providers } from "./providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import GitHubCTA from "@/components/GitHubCTA";
 import MobileNav from "@/components/MobileNav";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -62,7 +61,6 @@ export default function RootLayout({
           <div className="relative z-10 flex flex-col min-h-screen">
             <Navbar />
             <main className="flex-1">{children}</main>
-            <GitHubCTA />
             <Footer />
             <MobileNav />
           </div>

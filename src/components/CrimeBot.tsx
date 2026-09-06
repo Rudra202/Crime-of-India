@@ -56,7 +56,7 @@ export default function CrimeBot() {
         .map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
 
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -126,11 +126,18 @@ export default function CrimeBot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-96 max-h-[60vh] sm:max-h-[500px] bg-white dark:bg-[#13131a] border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed inset-0 z-50 h-[100dvh] w-full bg-white dark:bg-[#13131a] flex flex-col overflow-hidden sm:inset-auto sm:bottom-24 sm:right-6 sm:h-auto sm:w-96 sm:max-h-[500px] sm:rounded-2xl sm:border sm:border-gray-200 sm:shadow-2xl dark:border-white/10"
           >
             <div className="px-4 py-3 border-b border-gray-200 dark:border-white/10 flex items-center gap-2 shrink-0">
               <Bot className="w-5 h-5 text-orange-500" />
               <span className="font-semibold text-sm text-gray-900 dark:text-white">CrimeBot AI</span>
+              <button
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="ml-auto flex items-center justify-center w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors sm:hidden"
+              >
+                <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
